@@ -1,0 +1,15 @@
+おうちレシート v1.0.0 検証結果
+
+PASS 7種類の書類・必須情報・全文生成
+PASS 日付・不正金額の拒否
+PASS 明細合計・不正明細
+PASS 任意項目・本文・返済額
+PASS 4デザインの描画命令・幅384・長文改行（模擬Canvas）
+PASS バックアップ・復元・不正データ拒否
+PASS 下書き保存・復元（模擬localStorage）
+PASS ログ上限・不正コード拒否
+PASS 合計 8 グループ
+
+JavaScript構文チェック：全7ファイル成功（app, logger, renderer, storage, templates, sw の6ファイル＋テストは実行成功）。
+ブラウザ実行テスト：ERR_BLOCKED_BY_ADMINISTRATOR によりページ読込不可。未検証。
+未検証：実ブラウザの操作、PNGエンコード・保存、クリップボード、PWA導入、オフライン再起動、ダークモード、実機印刷。

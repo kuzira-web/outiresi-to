@@ -1,0 +1,4 @@
+const CACHE='ouchi-receipt-v1.0.0';const FILES=['./','./index.html','./style.css','./app.js','./templates.js','./renderer.js','./storage.js','./logger.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ouchi-receipt-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const r=event.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin||!r.url.startsWith(self.registration.scope))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(r.mode==='navigate'){return (await cache.match('./index.html'))||fetch(r)}return (await cache.match(r))||fetch(r)})())});
